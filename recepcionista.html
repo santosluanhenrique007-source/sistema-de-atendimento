@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triagem - Recepcionista | Posto de Saúde Nossa Senhora De Lourdes</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="prontuario-container">
+        
+        <header class="prontuario-header recepcionista">
+            <div class="header-top">
+                <div class="professional-info">
+                    <div class="professional-icon recepcionista">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="professional-details">
+                        <h1>Triagem de Pacientes</h1>
+                        <span class="profissao-nome"><i class="fas fa-user"></i> <span id="nomeProfissionalLogado">Carregando...</span></span>
+                        <br>
+                        <span class="cidade-badge"><i class="fas fa-map-marker-alt"></i> <span class="cidade-nome">Nossa Senhora De Lourdes - SE</span></span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-header" onclick="window.print()">
+                        <i class="fas fa-print"></i> Imprimir Fila
+                    </button>
+                    <button class="btn-header sair" onclick="fazerLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="prontuario-content">
+            
+            <div class="triagem-grid">
+                
+                <!-- Formulário de Triagem -->
+                <div class="triagem-form">
+                    <h2 class="section-title"><i class="fas fa-user-plus"></i> Nova Triagem</h2>
+                    
+                    <form id="formTriagem" onsubmit="return salvarTriagem(event)">
+                        
+                        <div class="form-grid" style="grid-template-columns: 1fr;">
+                            <div class="form-group">
+                                <label>Nome do Paciente *</label>
+                                <input type="text" id="nomePacienteTriagem" name="nomePaciente" placeholder="Nome completo do paciente" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>CPF</label>
+                                    <input type="text" id="cpfTriagem" name="cpf" placeholder="000.000.000-00" data-mask="cpf" maxlength="14">
+                                </div>
+                                <div class="form-group">
+                                    <label>Data de Nascimento</label>
+                                    <input type="date" name="dataNascimento">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Telefone</label>
+                                <input type="text" name="telefone" placeholder="(00) 00000-0000" data-mask="telefone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Queixa Principal *</label>
+                                <textarea name="queixaPrincipal" id="queixaPrincipal" rows="3" placeholder="Descreva o motivo da consulta..." required></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Prioridade *</label>
+                                    <select id="prioridadeTriagem" name="prioridade" required>
+                                        <option value="normal">Normal</option>
+                                        <option value="prioritario">Prioritário</option>
+                                        <option value="urgente">Urgente</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Profissional Destino *</label>
+                                    <select id="profissionalDestino" name="profissionalDestino" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="medico">Médico</option>
+                                        <option value="enfermeiro">Enfermeiro</option>
+                                        <option value="nutricionista">Nutricionista</option>
+                                        <option value="fisioterapeuta">Fisioterapeuta</option>
+                                        <option value="dentista">Dentista</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <h3 style="font-size: 1rem; color: #374151; margin-bottom: 1rem; font-weight: 600;">
+                                <i class="fas fa-stethoscope" style="color: var(--recepcionista);"></i> Sinais Vitais (Opcional)
+                            </h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Pressão Arterial</label>
+                                    <input type="text" name="pressao" placeholder="120/80">
+                                </div>
+                                <div class="form-group">
+                                    <label>Frequência Cardíaca (bpm)</label>
+                                    <input type="number" name="freqCardiaca" placeholder="72" min="0" max="300">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Frequência Respiratória (rpm)</label>
+                                    <input type="number" name="freqRespiratoria" placeholder="16" min="0" max="100">
+                                </div>
+                                <div class="form-group">
+                                    <label>Temperatura (°C)</label>
+                                    <input type="number" name="temperatura" placeholder="36.5" step="0.1" min="30" max="45">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Saturação O2 (%)</label>
+                                    <input type="number" name="saturacao" placeholder="98" min="0" max="100">
+                                </div>
+                                <div class="form-group">
+                                    <label>Glicemia Capilar (mg/dL)</label>
+                                    <input type="number" name="glicemia" placeholder="100" min="0" max="600">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Peso (kg)</label>
+                                    <input type="number" name="peso" placeholder="70.5" step="0.1" min="0" max="500">
+                                </div>
+                                <div class="form-group">
+                                    <label>Altura (cm)</label>
+                                    <input type="number" name="altura" placeholder="170" min="0" max="300">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Observações</label>
+                                <textarea name="observacoes" rows="2" placeholder="Informações adicionais relevantes..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions" style="margin-top: 1.5rem;">
+                            <button type="button" class="btn btn-secondary" onclick="limparFormularioTriagem()">
+                                <i class="fas fa-eraser"></i> Limpar
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Adicionar à Fila
+                            </button>
+                        </div>
+                        
+                    </form>
+                </div>
+                
+                <!-- Fila de Espera -->
+                <div class="fila-espera">
+                    <h2 class="section-title"><i class="fas fa-list-ol"></i> Fila de Espera</h2>
+                    
+                    <div class="filtros-fila">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Filtrar por Profissional</label>
+                                <select id="filtroProfissional" onchange="filtrarFila()">
+                                    <option value="todos">Todos</option>
+                                    <option value="medico">Médico</option>
+                                    <option value="enfermeiro">Enfermeiro</option>
+                                    <option value="nutricionista">Nutricionista</option>
+                                    <option value="fisioterapeuta">Fisioterapeuta</option>
+                                    <option value="dentista">Dentista</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="filtroStatus" onchange="filtrarFila()">
+                                    <option value="aguardando">Aguardando</option>
+                                    <option value="todos">Todos</option>
+                                    <option value="em-atendimento">Em Atendimento</option>
+                                    <option value="finalizado">Finalizado</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-fila">
+                        <div class="stat-item urgente">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span class="stat-number" id="countUrgente">0</span>
+                            <span class="stat-label">Urgente</span>
+                        </div>
+                        <div class="stat-item prioritario">
+                            <i class="fas fa-star"></i>
+                            <span class="stat-number" id="countPrioritario">0</span>
+                            <span class="stat-label">Prioritário</span>
+                        </div>
+                        <div class="stat-item normal">
+                            <i class="fas fa-user"></i>
+                            <span class="stat-number" id="countNormal">0</span>
+                            <span class="stat-label">Normal</span>
+                        </div>
+                        <div class="stat-item total">
+                            <i class="fas fa-users"></i>
+                            <span class="stat-number" id="countTotal">0</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fila-container">
+                        <table class="data-table fila-table">
+                            <thead>
+                                <tr>
+                                    <th>Senha</th>
+                                    <th>Paciente</th>
+                                    <th>Destino</th>
+                                    <th>Prioridade</th>
+                                    <th>Entrada</th>
+                                    <th>Status</th>
+                                    <th style="text-align: center;">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaFila">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: #9ca3af; padding: 2rem;">
+                                        <i class="fas fa-info-circle"></i> Nenhum paciente na fila
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="ultimas-chamadas" style="margin-top: 2rem;">
+                        <h3 style="font-size: 0.9rem; color: #6b7280; margin-bottom: 1rem; font-weight: 600;">
+                            <i class="fas fa-bullhorn"></i> Últimas Chamadas
+                        </h3>
+                        <div id="ultimasChamadas" class="chamadas-list">
+                            <p style="color: #9ca3af; font-size: 0.9rem;">Nenhuma chamada realizada hoje</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+        
+        <footer class="login-footer" style="margin-top: 2rem;">
+            <p>© 2026 Prefeitura Municipal de Nossa Senhora De Lourdes</p>
+            <p>Secretaria Municipal de Saúde - Sistema de Prontuários Eletrônicos v3.0</p>
+        </footer>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modalConfirmacao" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Confirmar Ação</h3>
+                <button class="btn-close" onclick="fecharModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="mensagemConfirmacao">Deseja realmente remover este paciente da fila?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
+                <button class="btn btn-primary" id="btnConfirmarAcao">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/triagem.js"></script>
+</body>
+</html>
